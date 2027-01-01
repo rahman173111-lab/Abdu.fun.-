@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>abdu.fun</title>
   <style>
     * {
@@ -84,30 +83,16 @@
       cursor: pointer;
       position: relative;
       box-shadow:
-        1px 1px 0 #111,
-        2px 2px 0 #111,
-        3px 3px 0 #111,
-        4px 4px 0 #111,
-        5px 5px 0 #111,
-        6px 6px 0 #111,
-        7px 7px 0 #111,
-        8px 8px 0 #111;
+        1px 1px 0 #111, 2px 2px 0 #111, 3px 3px 0 #111, 4px 4px 0 #111,
+        5px 5px 0 #111, 6px 6px 0 #111, 7px 7px 0 #111, 8px 8px 0 #111;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .cuboid-card:hover {
       transform: translate(-3px, -3px);
       box-shadow:
-        1px 1px 0 #111,
-        2px 2px 0 #111,
-        3px 3px 0 #111,
-        4px 4px 0 #111,
-        5px 5px 0 #111,
-        6px 6px 0 #111,
-        7px 7px 0 #111,
-        8px 8px 0 #111,
-        9px 9px 0 #111,
-        10px 10px 0 #111,
-        11px 11px 0 #111;
+        1px 1px 0 #111, 2px 2px 0 #111, 3px 3px 0 #111, 4px 4px 0 #111,
+        5px 5px 0 #111, 6px 6px 0 #111, 7px 7px 0 #111, 8px 8px 0 #111,
+        9px 9px 0 #111, 10px 10px 0 #111, 11px 11px 0 #111;
     }
     .cuboid-card:active {
       transform: translate(6px, 6px);
@@ -140,9 +125,7 @@
       60% { transform: translate(-15px, -10px) rotate(-2deg); }
       80% { transform: translate(15px, 10px) rotate(2deg); }
     }
-    .shaking {
-      animation: shake 0.4s infinite;
-    }
+    .shaking { animation: shake 0.4s infinite; }
     .exploded-piece {
       transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease !important;
       pointer-events: none;
@@ -150,7 +133,7 @@
     #disaster-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(255, 245, 245, 0.95);
+      background: rgba(255, 245, 245, 0.96);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -187,46 +170,26 @@
       cursor: pointer;
       box-shadow: 4px 4px 0 #888;
     }
-    #universe-screen, #mini-game-screen {
+    .game-screen {
       position: fixed;
       inset: 0;
-      background: #06060d;
+      background: #0d0d16;
       color: #fff;
       display: none;
       flex-direction: column;
       z-index: 5000;
     }
-    #mini-game-screen {
-      background: #14141f;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-    }
-    .mini-box {
-      background: #1e1e2e;
-      border: 2px solid #444466;
-      border-radius: 12px;
-      padding: 28px;
-      max-width: 440px;
-      width: 100%;
-    }
-    .mini-box p {
-      color: #ccc;
-      margin: 12px 0 22px;
-      line-height: 1.5;
-    }
-    .uni-topbar {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 20px;
-      background: #11111e;
+      padding: 12px 16px;
+      background: #141422;
       border-bottom: 2px solid #2a2a40;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
-    .uni-btn {
+    .btn {
       background: #222238;
       color: #fff;
       border: 2px solid #444466;
@@ -234,38 +197,101 @@
       border-radius: 6px;
       font-weight: 700;
       cursor: pointer;
+      font-size: 0.95rem;
     }
-    .uni-btn:hover {
-      background: #333355;
-    }
-    .uni-btn.danger {
-      background: #8a0000;
-      border-color: #ff4d4d;
-    }
-    .money-badge {
+    .btn:active { transform: scale(0.96); }
+    .btn.danger { background: #8a0000; border-color: #ff4d4d; }
+    .btn.green { background: #14532d; border-color: #22c55e; }
+    .badge {
       background: #143d1f;
       border: 2px solid #2ecc71;
       color: #2ecc71;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 20px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.9rem;
     }
-    #universe-canvas {
-      flex: 1;
-      width: 100%;
-      cursor: crosshair;
-      display: block;
-    }
-    .uni-controls {
+    .controls-bar {
       display: flex;
       gap: 8px;
-      padding: 12px;
-      background: #11111e;
+      padding: 10px;
+      background: #141422;
       border-top: 2px solid #2a2a40;
-      overflow-x: auto;
       justify-content: center;
       flex-wrap: wrap;
+    }
+    canvas.full-canvas {
+      flex: 1;
+      width: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .center-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      gap: 16px;
+    }
+    .big-money { font-size: 3rem; font-weight: 900; color: #2ecc71; }
+    .tap-btn {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4ade80, #16a34a);
+      border: 5px solid #052e16;
+      color: #052e16;
+      font-size: 1.5rem;
+      font-weight: 900;
+      box-shadow: 0 8px 0 #052e16;
+      cursor: pointer;
+    }
+    .tap-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #052e16; }
+    .upgrade-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .lights-box {
+      display: flex;
+      gap: 12px;
+      background: #1a1a28;
+      padding: 18px 24px;
+      border-radius: 14px;
+      border: 3px solid #333;
+    }
+    .light-bulb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #2b2b36;
+      border: 2px solid #000;
+    }
+    .light-bulb.red { background: #ef4444; box-shadow: 0 0 18px #ef4444; }
+    .light-bulb.green { background: #22c55e; box-shadow: 0 0 18px #22c55e; }
+    .react-pad {
+      width: 100%;
+      max-width: 340px;
+      padding: 28px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      border-radius: 12px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+    .color-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -282,40 +308,39 @@
   </header>
 
   <main class="grid" id="games-grid">
-    <div class="cuboid-card universe-card" onclick="openGame('Universe')">
+    <div class="cuboid-card universe-card" onclick="openGame('universe')">
       <h2>🌌 Control the Universe</h2>
       <p>Infinite money! Blow up planets &amp; rule Earth!</p>
     </div>
-    <div class="cuboid-card" onclick="openGame('F1 Racer')">
+    <div class="cuboid-card" onclick="openGame('f1')">
       <h2>🏎 F1 Racer</h2>
-      <p>Dodge rival cars &amp; crash!</p>
+      <p>Dodge rival cars &amp; survive!</p>
     </div>
-    <div class="cuboid-card" onclick="openGame('Money Grinder')">
+    <div class="cuboid-card" onclick="openGame('money')">
       <h2>💵 Money Grinder</h2>
       <p>Tap for $1 &amp; buy upgrades!</p>
     </div>
-    <div class="cuboid-card" onclick="openGame('F1 Reaction')">
+    <div class="cuboid-card" onclick="openGame('reaction')">
       <h2>🚦 F1 Reaction</h2>
       <p>Lights out start test!</p>
     </div>
-    <div class="cuboid-card" onclick="openGame('Meow')">
+    <div class="cuboid-card" onclick="openGame('meow')">
       <h2>🐈 Meow</h2>
       <p>Keep the laser away from the cat!</p>
     </div>
-    <div class="cuboid-card" onclick="openGame('Draw Me')">
+    <div class="cuboid-card" onclick="openGame('draw')">
       <h2>🎨 Draw Me</h2>
       <p>Draw what I look like!</p>
     </div>
-    <div class="cuboid-card" onclick="openGame('3D F1 Racer')">
+    <div class="cuboid-card" onclick="openGame('f13d')">
       <h2>🎮 3D F1 Racer</h2>
-      <p>My 3D Nimble Fox game!</p>
+      <p>3D road dodging racer!</p>
     </div>
   </main>
 
-  <footer>
-    I add games, so stay tuned! 🚀
-  </footer>
+  <footer>I add games, so stay tuned! 🚀</footer>
 
+  <!-- Red Button Explosion Overlay -->
   <div id="disaster-overlay">
     <div class="shout-bubble">NOOOOOOO!!</div>
     <svg width="180" height="220" viewBox="0 0 180 220" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round">
@@ -332,54 +357,136 @@
     <button id="home-back-btn" onclick="restorePage()">← Back to abdu.fun</button>
   </div>
 
-  <div id="universe-screen">
-    <div class="uni-topbar">
-      <button class="uni-btn" onclick="closeUniverse()">← Back</button>
-      <strong>🌌 Control the Universe (Click any planet to blow it up!)</strong>
-      <div class="money-badge">Balance: $∞ (Infinite)</div>
+  <!-- 1. Control the Universe -->
+  <div id="screen-universe" class="game-screen">
+    <div class="topbar">
+      <button class="btn" onclick="closeAll()">← Back</button>
+      <strong>🌌 Universe Sandbox</strong>
+      <div class="badge">$∞</div>
     </div>
-    <canvas id="universe-canvas"></canvas>
-    <div class="uni-controls">
-      <button class="uni-btn" onclick="earthAction('gold')">👑 Turn Earth Gold ($0)</button>
-      <button class="uni-btn" onclick="earthAction('ice')">❄️ Freeze Earth ($0)</button>
-      <button class="uni-btn" onclick="earthAction('lava')">🌋 Melt Earth ($0)</button>
-      <button class="uni-btn" onclick="earthAction('giant')">🪐 Giant Earth ($0)</button>
-      <button class="uni-btn" onclick="spawnRandomPlanet()">➕ Spawn Planet ($0)</button>
-      <button class="uni-btn" onclick="spawnBlackHole()">🕳️ Black Hole ($0)</button>
-      <button class="uni-btn danger" onclick="bigBang()">💥 Supernova Everything ($0)</button>
-      <button class="uni-btn" onclick="resetUniverse()">🔄 Reset Universe</button>
+    <canvas id="universe-canvas" class="full-canvas"></canvas>
+    <div class="controls-bar">
+      <button class="btn" onclick="earthAction('gold')">👑 Gold Earth</button>
+      <button class="btn" onclick="earthAction('ice')">❄️ Ice Earth</button>
+      <button class="btn" onclick="earthAction('lava')">🌋 Lava Earth</button>
+      <button class="btn" onclick="earthAction('giant')">🪐 Giant Earth</button>
+      <button class="btn" onclick="spawnRandomPlanet()">➕ Planet</button>
+      <button class="btn" onclick="spawnBlackHole()">🕳️ Black Hole</button>
+      <button class="btn danger" onclick="bigBang()">💥 Supernova</button>
+      <button class="btn" onclick="resetUniverse()">🔄 Reset</button>
     </div>
   </div>
 
-  <div id="mini-game-screen">
-    <div class="mini-box">
-      <h2 id="mini-title">Game</h2>
-      <p id="mini-desc">Coming soon!</p>
-      <button class="uni-btn" onclick="closeMiniGame()">← Back to abdu.fun</button>
+  <!-- 2. F1 Racer -->
+  <div id="screen-f1" class="game-screen">
+    <div class="topbar">
+      <button class="btn" onclick="closeAll()">← Back</button>
+      <strong>🏎 F1 Racer</strong>
+      <div class="badge" id="f1-score">Score: 0</div>
+    </div>
+    <canvas id="f1-canvas" class="full-canvas"></canvas>
+    <div class="controls-bar">
+      <button class="btn" ontouchstart="f1Move(-1)" onclick="f1Move(-1)">⬅ Left</button>
+      <button class="btn green" onclick="startF1()">🔄 Restart</button>
+      <button class="btn" ontouchstart="f1Move(1)" onclick="f1Move(1)">Right ➡</button>
+    </div>
+  </div>
+
+  <!-- 3. Money Grinder -->
+  <div id="screen-money" class="game-screen">
+    <div class="topbar">
+      <button class="btn" onclick="closeAll()">← Back</button>
+      <strong>💵 Money Grinder</strong>
+      <div class="badge" id="mg-rate">$0/sec</div>
+    </div>
+    <div class="center-stage">
+      <div class="big-money" id="mg-cash">$0</div>
+      <button class="tap-btn" onclick="tapMoney()">TAP<br>+$<span id="mg-click">1</span></button>
+      <div class="upgrade-row">
+        <button class="btn green" onclick="buyClickUpgrade()">+1/Tap ($<span id="mg-c-cost">10</span>)</button>
+        <button class="btn" onclick="buyAutoUpgrade()">+1/sec ($<span id="mg-a-cost">25</span>)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. F1 Reaction -->
+  <div id="screen-reaction" class="game-screen">
+    <div class="topbar">
+      <button class="btn" onclick="closeAll()">← Back</button>
+      <strong>🚦 F1 Reaction Test</strong>
+      <div class="badge" id="react-best">Best: -- ms</div>
+    </div>
+    <div class="center-stage">
+      <div class="lights-box">
+        <div class="light-bulb" id="rl-0"></div>
+        <div class="light-bulb" id="rl-1"></div>
+        <div class="light-bulb" id="rl-2"></div>
+        <div class="light-bulb" id="rl-3"></div>
+        <div class="light-bulb" id="rl-4"></div>
+      </div>
+      <div id="react-msg" style="font-size:1.3rem; font-weight:700;">Tap Start to begin!</div>
+      <button class="react-pad" id="react-btn" onclick="handleReactionTap()">START</button>
+    </div>
+  </div>
+
+  <!-- 5. Meow -->
+  <div id="screen-meow" class="game-screen">
+    <div class="topbar">
+      <button class="btn" onclick="closeAll()">← Back</button>
+      <strong>🐈 Meow Laser Game</strong>
+      <div class="badge" id="meow-score">Score: 0s</div>
+    </div>
+    <canvas id="meow-canvas" class="full-canvas"></canvas>
+    <div class="controls-bar">
+      <span style="color:#ccc; font-size:0.9rem;">Drag the red laser away from the cat!</span>
+      <button class="btn green" onclick="startMeow()">🔄 Restart</button>
+    </div>
+  </div>
+
+  <!-- 6. Draw Me -->
+  <div id="screen-draw" class="game-screen">
+    <div class="topbar">
+      <button class="btn" onclick="closeAll()">← Back</button>
+      <strong>🎨 Draw Me</strong>
+      <button class="btn danger" onclick="clearDraw()">Clear</button>
+    </div>
+    <canvas id="draw-canvas" class="full-canvas" style="background:#ffffff;"></canvas>
+    <div class="controls-bar">
+      <div class="color-dot" style="background:#111111;" onclick="setDrawColor('#111111')"></div>
+      <div class="color-dot" style="background:#ef4444;" onclick="setDrawColor('#ef4444')"></div>
+      <div class="color-dot" style="background:#3b82f6;" onclick="setDrawColor('#3b82f6')"></div>
+      <div class="color-dot" style="background:#22c55e;" onclick="setDrawColor('#22c55e')"></div>
+      <div class="color-dot" style="background:#eab308;" onclick="setDrawColor('#eab308')"></div>
+      <div class="color-dot" style="background:#a855f7;" onclick="setDrawColor('#a855f7')"></div>
+      <button class="btn" onclick="setDrawSize(4)">Thin</button>
+      <button class="btn" onclick="setDrawSize(12)">Thick</button>
+    </div>
+  </div>
+
+  <!-- 7. 3D F1 Racer -->
+  <div id="screen-f13d" class="game-screen">
+    <div class="topbar">
+      <button class="btn" onclick="closeAll()">← Back</button>
+      <strong>🎮 3D F1 Racer</strong>
+      <div class="badge" id="f13d-score">Score: 0</div>
+    </div>
+    <canvas id="f13d-canvas" class="full-canvas"></canvas>
+    <div class="controls-bar">
+      <button class="btn" ontouchstart="f13dMove(-1)" onclick="f13dMove(-1)">⬅ Left</button>
+      <button class="btn green" onclick="startF13D()">🔄 Restart</button>
+      <button class="btn" ontouchstart="f13dMove(1)" onclick="f13dMove(1)">Right ➡</button>
     </div>
   </div>
 
   <script>
+    // --- Red Button ---
     const dontPressBtn = document.getElementById('dont-press-btn');
     const disasterOverlay = document.getElementById('disaster-overlay');
-    const universeScreen = document.getElementById('universe-screen');
-    const miniGameScreen = document.getElementById('mini-game-screen');
-    const canvas = document.getElementById('universe-canvas');
-    const ctx = canvas.getContext('2d');
-
-    let planets = [];
-    let explosions = [];
-    let animId = null;
-
     dontPressBtn.addEventListener('click', () => {
       document.body.classList.add('shaking');
-      const pieces = document.querySelectorAll('header, .grid, footer');
-      pieces.forEach((el) => {
-        const dx = (Math.random() - 0.5) * 500;
-        const dy = (Math.random() - 0.5) * 400;
-        const rot = (Math.random() - 0.5) * 60;
+      document.querySelectorAll('header, .grid, footer').forEach((el) => {
         el.classList.add('exploded-piece');
-        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+        el.style.transform = `translate(${(Math.random()-0.5)*500}px, ${(Math.random()-0.5)*400}px) rotate(${(Math.random()-0.5)*60}deg)`;
         el.style.opacity = '0';
       });
       setTimeout(() => {
@@ -387,205 +494,313 @@
         disasterOverlay.style.display = 'flex';
       }, 650);
     });
-
     function restorePage() {
       disasterOverlay.style.display = 'none';
-      const pieces = document.querySelectorAll('header, .grid, footer');
-      pieces.forEach((el) => {
+      document.querySelectorAll('header, .grid, footer').forEach((el) => {
         el.style.transform = '';
         el.style.opacity = '';
         el.classList.remove('exploded-piece');
       });
     }
 
-    function openGame(name) {
-      if (name === 'Universe') {
-        universeScreen.style.display = 'flex';
-        resizeCanvas();
-        if (planets.length === 0) {
-          resetUniverse();
-        }
-        startUniverseLoop();
-        return;
-      }
-      document.getElementById('mini-title').textContent = name;
-      document.getElementById('mini-desc').textContent =
-        `${name} is queued for the next abdu.fun update! Check back soon.`;
-      miniGameScreen.style.display = 'flex';
+    // --- Navigation ---
+    let activeLoop = null;
+    let activeTimer = null;
+    function closeAll() {
+      document.querySelectorAll('.game-screen').forEach((s) => (s.style.display = 'none'));
+      if (activeLoop) { cancelAnimationFrame(activeLoop); activeLoop = null; }
+      if (activeTimer) { clearInterval(activeTimer); clearTimeout(activeTimer); activeTimer = null; }
+    }
+    function openGame(id) {
+      closeAll();
+      document.getElementById('screen-' + id).style.display = 'flex';
+      if (id === 'universe') startUniverse();
+      if (id === 'f1') startF1();
+      if (id === 'money') startMoney();
+      if (id === 'reaction') resetReactionUI();
+      if (id === 'meow') startMeow();
+      if (id === 'draw') initDraw();
+      if (id === 'f13d') startF13D();
+    }
+    function fitCanvas(c) {
+      c.width = c.clientWidth || window.innerWidth;
+      c.height = c.clientHeight || (window.innerHeight - 130);
     }
 
-    function closeMiniGame() {
-      miniGameScreen.style.display = 'none';
-    }
-
-    function closeUniverse() {
-      universeScreen.style.display = 'none';
-      if (animId) {
-        cancelAnimationFrame(animId);
-        animId = null;
-      }
-    }
-
-    function resizeCanvas() {
-      canvas.width = canvas.clientWidth || window.innerWidth;
-      canvas.height = canvas.clientHeight || (window.innerHeight - 130);
-    }
-
-    window.addEventListener('resize', () => {
-      if (universeScreen.style.display === 'flex') {
-        resizeCanvas();
-      }
-    });
-
+    // --- 1. Universe ---
+    const uCanvas = document.getElementById('universe-canvas');
+    const uCtx = uCanvas.getContext('2d');
+    let planets = [], explosions = [];
     function resetUniverse() {
-      resizeCanvas();
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
+      fitCanvas(uCanvas);
+      const cx = uCanvas.width / 2, cy = uCanvas.height / 2;
       planets = [
         { name: 'Earth', x: cx, y: cy, r: 34, color: '#2b7de9', vx: 0, vy: 0, isEarth: true },
-        { name: 'Mars', x: cx + 130, y: cy - 50, r: 20, color: '#d9534f', vx: -0.6, vy: 0.7 },
-        { name: 'Neptune', x: cx - 150, y: cy + 60, r: 26, color: '#3b5bdb', vx: 0.5, vy: -0.5 },
-        { name: 'Saturn', x: cx + 170, y: cy + 90, r: 30, color: '#e6b85c', vx: -0.4, vy: -0.4 }
+        { name: 'Mars', x: cx + 120, y: cy - 50, r: 20, color: '#d9534f', vx: -0.6, vy: 0.7 },
+        { name: 'Neptune', x: cx - 130, y: cy + 60, r: 26, color: '#3b5bdb', vx: 0.5, vy: -0.5 },
+        { name: 'Saturn', x: cx + 150, y: cy + 90, r: 28, color: '#e6b85c', vx: -0.4, vy: -0.4 }
       ];
       explosions = [];
     }
-
     function earthAction(mode) {
       let earth = planets.find((p) => p.isEarth);
-      if (!earth) {
-        earth = { name: 'Earth', x: canvas.width / 2, y: canvas.height / 2, r: 34, color: '#2b7de9', vx: 0, vy: 0, isEarth: true };
-        planets.push(earth);
-      }
-      if (mode === 'gold') {
-        earth.color = '#ffd43b';
-        earth.r = 34;
-      } else if (mode === 'ice') {
-        earth.color = '#74c0fc';
-        earth.r = 34;
-      } else if (mode === 'lava') {
-        earth.color = '#ff4d4d';
-        earth.r = 34;
-      } else if (mode === 'giant') {
-        earth.r = Math.min(earth.r + 18, 95);
-      }
+      if (!earth) { earth = { name: 'Earth', x: uCanvas.width/2, y: uCanvas.height/2, r: 34, color: '#2b7de9', vx: 0, vy: 0, isEarth: true }; planets.push(earth); }
+      if (mode === 'gold') { earth.color = '#ffd43b'; earth.r = 34; }
+      if (mode === 'ice') { earth.color = '#74c0fc'; earth.r = 34; }
+      if (mode === 'lava') { earth.color = '#ff4d4d'; earth.r = 34; }
+      if (mode === 'giant') { earth.r = Math.min(earth.r + 16, 90); }
     }
-
     function spawnRandomPlanet() {
-      const palette = ['#ff922b', '#51cf66', '#cc5de8', '#22b8cf', '#f06595'];
-      planets.push({
-        name: 'Planet',
-        x: 60 + Math.random() * Math.max(100, canvas.width - 120),
-        y: 60 + Math.random() * Math.max(100, canvas.height - 120),
-        r: 16 + Math.random() * 20,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        vx: (Math.random() - 0.5) * 2.2,
-        vy: (Math.random() - 0.5) * 2.2
-      });
+      const colors = ['#ff922b','#51cf66','#cc5de8','#22b8cf','#f06595'];
+      planets.push({ name: 'Planet', x: 50 + Math.random()*Math.max(80, uCanvas.width-100), y: 50 + Math.random()*Math.max(80, uCanvas.height-100), r: 16 + Math.random()*18, color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*2.5, vy: (Math.random()-0.5)*2.5 });
     }
-
     function spawnBlackHole() {
-      planets.push({
-        name: 'Black Hole',
-        x: 80 + Math.random() * Math.max(100, canvas.width - 160),
-        y: 80 + Math.random() * Math.max(100, canvas.height - 160),
-        r: 28,
-        color: '#000000',
-        vx: (Math.random() - 0.5) * 1.2,
-        vy: (Math.random() - 0.5) * 1.2,
-        isBlackHole: true
-      });
+      planets.push({ name: 'Black Hole', x: 60 + Math.random()*Math.max(80, uCanvas.width-120), y: 60 + Math.random()*Math.max(80, uCanvas.height-120), r: 28, color: '#000', vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, bh: true });
     }
-
-    function addExplosion(x, y, color) {
-      for (let i = 0; i < 24; i++) {
-        const angle = (Math.PI * 2 * i) / 24 + Math.random() * 0.2;
-        const speed = 1.5 + Math.random() * 4.5;
-        explosions.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          color: i % 2 === 0 ? color : '#ffd43b'
-        });
+    function boom(x, y, c) {
+      for (let i = 0; i < 20; i++) {
+        const a = (Math.PI * 2 * i) / 20, s = 1.5 + Math.random() * 4;
+        explosions.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, life: 1, color: i%2===0 ? c : '#ffd43b' });
       }
     }
-
-    function bigBang() {
-      planets.forEach((p) => addExplosion(p.x, p.y, p.color));
-      planets = [];
-    }
-
-    canvas.addEventListener('click', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickY = e.clientY - rect.top;
-
+    function bigBang() { planets.forEach((p) => boom(p.x, p.y, p.color)); planets = []; }
+    uCanvas.addEventListener('pointerdown', (e) => {
+      const r = uCanvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
       for (let i = planets.length - 1; i >= 0; i--) {
-        const p = planets[i];
-        const dist = Math.hypot(clickX - p.x, clickY - p.y);
-        if (dist <= p.r + 6) {
-          addExplosion(p.x, p.y, p.color);
+        if (Math.hypot(x - planets[i].x, y - planets[i].y) <= planets[i].r + 10) {
+          boom(planets[i].x, planets[i].y, planets[i].color);
           planets.splice(i, 1);
-          return;
+          break;
         }
       }
     });
-
-    function startUniverseLoop() {
-      if (animId) cancelAnimationFrame(animId);
-
-      function step() {
-        ctx.fillStyle = '#06060d';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
+    function startUniverse() {
+      fitCanvas(uCanvas);
+      if (!planets.length) resetUniverse();
+      const loop = () => {
+        uCtx.fillStyle = '#06060d';
+        uCtx.fillRect(0, 0, uCanvas.width, uCanvas.height);
         for (const p of planets) {
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.x - p.r < 0 || p.x + p.r > canvas.width) p.vx *= -1;
-          if (p.y - p.r < 0 || p.y + p.r > canvas.height) p.vy *= -1;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-
-          if (p.isBlackHole) {
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = '#a855f7';
-            ctx.stroke();
-          }
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 12px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(p.name, p.x, p.y - p.r - 8);
+          p.x += p.vx; p.y += p.vy;
+          if (p.x - p.r < 0 || p.x + p.r > uCanvas.width) p.vx *= -1;
+          if (p.y - p.r < 0 || p.y + p.r > uCanvas.height) p.vy *= -1;
+          uCtx.beginPath(); uCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          uCtx.fillStyle = p.color; uCtx.fill();
+          if (p.bh) { uCtx.lineWidth = 3; uCtx.strokeStyle = '#a855f7'; uCtx.stroke(); }
+          uCtx.fillStyle = '#fff'; uCtx.font = 'bold 12px sans-serif'; uCtx.textAlign = 'center';
+          uCtx.fillText(p.name, p.x, p.y - p.r - 6);
         }
-
         for (let i = explosions.length - 1; i >= 0; i--) {
-          const ex = explosions[i];
-          ex.x += ex.vx;
-          ex.y += ex.vy;
-          ex.life -= 0.025;
-
-          if (ex.life <= 0) {
-            explosions.splice(i, 1);
-            continue;
-          }
-
-          ctx.globalAlpha = Math.max(0, ex.life);
-          ctx.beginPath();
-          ctx.arc(ex.x, ex.y, 4, 0, Math.PI * 2);
-          ctx.fillStyle = ex.color;
-          ctx.fill();
-          ctx.globalAlpha = 1;
+          const ex = explosions[i]; ex.x += ex.vx; ex.y += ex.vy; ex.life -= 0.03;
+          if (ex.life <= 0) { explosions.splice(i, 1); continue; }
+          uCtx.globalAlpha = ex.life; uCtx.fillStyle = ex.color;
+          uCtx.beginPath(); uCtx.arc(ex.x, ex.y, 4, 0, Math.PI*2); uCtx.fill(); uCtx.globalAlpha = 1;
         }
+        activeLoop = requestAnimationFrame(loop);
+      };
+      activeLoop = requestAnimationFrame(loop);
+    }
 
-        animId = requestAnimationFrame(step);
+    // --- 2. F1 Racer ---
+    const f1Canvas = document.getElementById('f1-canvas');
+    const f1Ctx = f1Canvas.getContext('2d');
+    let f1Lane = 1, f1Cars = [], f1Score = 0, f1Over = false;
+    function f1Move(d) { f1Lane = Math.max(0, Math.min(2, f1Lane + d)); }
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('screen-f1').style.display === 'flex') {
+        if (e.key === 'ArrowLeft') f1Move(-1);
+        if (e.key === 'ArrowRight') f1Move(1);
       }
+      if (document.getElementById('screen-f13d').style.display === 'flex') {
+        if (e.key === 'ArrowLeft') f13dMove(-1);
+        if (e.key === 'ArrowRight') f13dMove(1);
+      }
+    });
+    function startF1() {
+      if (activeLoop) cancelAnimationFrame(activeLoop);
+      fitCanvas(f1Canvas);
+      f1Lane = 1; f1Cars = []; f1Score = 0; f1Over = false;
+      let tick = 0;
+      const loop = () => {
+        const w = f1Canvas.width, h = f1Canvas.height, laneW = w / 3;
+        f1Ctx.fillStyle = '#222'; f1Ctx.fillRect(0, 0, w, h);
+        f1Ctx.strokeStyle = '#666'; f1Ctx.setLineDash([20, 20]); f1Ctx.lineWidth = 4;
+        for (let i = 1; i < 3; i++) {
+          f1Ctx.beginPath(); f1Ctx.moveTo(i*laneW, 0); f1Ctx.lineTo(i*laneW, h); f1Ctx.stroke();
+        }
+        f1Ctx.setLineDash([]);
+        if (!f1Over) {
+          tick++;
+          if (tick % 48 === 0) f1Cars.push({ lane: Math.floor(Math.random()*3), y: -60, speed: 5 + f1Score * 0.08 });
+          const px = f1Lane * laneW + laneW / 2 - 22, py = h - 95;
+          f1Ctx.fillStyle = '#ef4444'; f1Ctx.fillRect(px, py, 44, 70);
+          f1Ctx.fillStyle = '#111'; f1Ctx.fillRect(px + 8, py + 18, 28, 20);
+          for (let i = f1Cars.length - 1; i >= 0; i--) {
+            const c = f1Cars[i]; c.y += c.speed;
+            const cx = c.lane * laneW + laneW / 2 - 22;
+            f1Ctx.fillStyle = '#3b82f6'; f1Ctx.fillRect(cx, c.y, 44, 70);
+            if (c.lane === f1Lane && c.y + 70 > py && c.y < py + 70) f1Over = true;
+            if (c.y > h) { f1Cars.splice(i, 1); f1Score++; document.getElementById('f1-score').textContent = 'Score: ' + f1Score; }
+          }
+        } else {
+          f1Ctx.fillStyle = '#fff'; f1Ctx.font = 'bold 30px sans-serif'; f1Ctx.textAlign = 'center';
+          f1Ctx.fillText('CRASH! Score: ' + f1Score, w/2, h/2);
+        }
+        activeLoop = requestAnimationFrame(loop);
+      };
+      activeLoop = requestAnimationFrame(loop);
+    }
 
-      animId = requestAnimationFrame(step);
+    // --- 3. Money Grinder ---
+    let mgCash = 0, mgClick = 1, mgAuto = 0, mgCCost = 10, mgACost = 25;
+    function updateMoneyUI() {
+      document.getElementById('mg-cash').textContent = '$' + mgCash;
+      document.getElementById('mg-click').textContent = mgClick;
+      document.getElementById('mg-rate').textContent = '$' + mgAuto + '/sec';
+      document.getElementById('mg-c-cost').textContent = mgCCost;
+      document.getElementById('mg-a-cost').textContent = mgACost;
+    }
+    function tapMoney() { mgCash += mgClick; updateMoneyUI(); }
+    function buyClickUpgrade() { if (mgCash >= mgCCost) { mgCash -= mgCCost; mgClick++; mgCCost = Math.floor(mgCCost*1.6); updateMoneyUI(); } }
+    function buyAutoUpgrade() { if (mgCash >= mgACost) { mgCash -= mgACost; mgAuto++; mgACost = Math.floor(mgACost*1.7); updateMoneyUI(); } }
+    function startMoney() {
+      updateMoneyUI();
+      activeTimer = setInterval(() => { mgCash += mgAuto; updateMoneyUI(); }, 1000);
+    }
+
+    // --- 4. F1 Reaction ---
+    let rState = 'idle', rStart = 0, rBest = null;
+    function resetReactionUI() {
+      rState = 'idle';
+      for (let i = 0; i < 5; i++) document.getElementById('rl-' + i).className = 'light-bulb';
+      document.getElementById('react-msg').textContent = 'Tap Start to begin!';
+      document.getElementById('react-btn').textContent = 'START';
+    }
+    function handleReactionTap() {
+      const btn = document.getElementById('react-btn'), msg = document.getElementById('react-msg');
+      if (rState === 'idle') {
+        rState = 'lights'; msg.textContent = 'Wait for lights out...'; btn.textContent = 'WAIT...';
+        let i = 0;
+        activeTimer = setInterval(() => {
+          if (i < 5) { document.getElementById('rl-' + i).classList.add('red'); i++; }
+          else {
+            clearInterval(activeTimer);
+            activeTimer = setTimeout(() => {
+              for (let j = 0; j < 5; j++) { document.getElementById('rl-' + j).className = 'light-bulb green'; }
+              rState = 'go'; rStart = performance.now(); msg.textContent = 'GO! TAP NOW!'; btn.textContent = 'TAP!';
+            }, 800 + Math.random() * 2000);
+          }
+        }, 550);
+      } else if (rState === 'lights') {
+        clearInterval(activeTimer); clearTimeout(activeTimer);
+        rState = 'idle'; msg.textContent = 'FALSE START! Too early!'; btn.textContent = 'TRY AGAIN';
+      } else if (rState === 'go') {
+        const ms = Math.round(performance.now() - rStart);
+        if (rBest === null || ms < rBest) { rBest = ms; document.getElementById('react-best').textContent = 'Best: ' + rBest + ' ms'; }
+        rState = 'idle'; msg.textContent = 'Your time: ' + ms + ' ms!'; btn.textContent = 'START AGAIN';
+      }
+    }
+
+    // --- 5. Meow ---
+    const mCanvas = document.getElementById('meow-canvas');
+    const mCtx = mCanvas.getContext('2d');
+    let lx = 150, ly = 150, cx = 50, cy = 50, mOver = false, mSec = 0;
+    mCanvas.addEventListener('pointermove', (e) => {
+      const r = mCanvas.getBoundingClientRect();
+      lx = e.clientX - r.left; ly = e.clientY - r.top;
+    });
+    mCanvas.addEventListener('pointerdown', (e) => {
+      const r = mCanvas.getBoundingClientRect();
+      lx = e.clientX - r.left; ly = e.clientY - r.top;
+    });
+    function startMeow() {
+      if (activeLoop) cancelAnimationFrame(activeLoop);
+      if (activeTimer) clearInterval(activeTimer);
+      fitCanvas(mCanvas);
+      lx = mCanvas.width * 0.7; ly = mCanvas.height * 0.5;
+      cx = mCanvas.width * 0.2; cy = mCanvas.height * 0.5;
+      mOver = false; mSec = 0;
+      activeTimer = setInterval(() => {
+        if (!mOver) { mSec++; document.getElementById('meow-score').textContent = 'Score: ' + mSec + 's'; }
+      }, 1000);
+      const loop = () => {
+        mCtx.fillStyle = '#14141f'; mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+        if (!mOver) {
+          const dx = lx - cx, dy = ly - cy, dist = Math.hypot(dx, dy) || 1;
+          const speed = 2.6 + mSec * 0.12;
+          cx += (dx / dist) * speed; cy += (dy / dist) * speed;
+          if (dist < 26) mOver = true;
+        }
+        mCtx.beginPath(); mCtx.arc(lx, ly, 10, 0, Math.PI*2); mCtx.fillStyle = '#ff2222'; mCtx.fill();
+        mCtx.font = '38px sans-serif'; mCtx.textAlign = 'center'; mCtx.textBaseline = 'middle';
+        mCtx.fillText('🐈', cx, cy);
+        if (mOver) {
+          mCtx.fillStyle = '#fff'; mCtx.font = 'bold 28px sans-serif';
+          mCtx.fillText('CAUGHT! ' + mSec + 's', mCanvas.width/2, mCanvas.height/2);
+        }
+        activeLoop = requestAnimationFrame(loop);
+      };
+      activeLoop = requestAnimationFrame(loop);
+    }
+
+    // --- 6. Draw Me ---
+    const dCanvas = document.getElementById('draw-canvas');
+    const dCtx = dCanvas.getContext('2d');
+    let drawing = false, dColor = '#111111', dSize = 5;
+    function setDrawColor(c) { dColor = c; }
+    function setDrawSize(s) { dSize = s; }
+    function clearDraw() { dCtx.fillStyle = '#ffffff'; dCtx.fillRect(0, 0, dCanvas.width, dCanvas.height); }
+    function initDraw() { fitCanvas(dCanvas); clearDraw(); }
+    dCanvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      const r = dCanvas.getBoundingClientRect();
+      dCtx.beginPath(); dCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+    });
+    dCanvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const r = dCanvas.getBoundingClientRect();
+      dCtx.strokeStyle = dColor; dCtx.lineWidth = dSize; dCtx.lineCap = 'round';
+      dCtx.lineTo(e.clientX - r.left, e.clientY - r.top); dCtx.stroke();
+    });
+    dCanvas.addEventListener('pointerup', () => (drawing = false));
+
+    // --- 7. 3D F1 Racer ---
+    const c3d = document.getElementById('f13d-canvas');
+    const x3d = c3d.getContext('2d');
+    let lane3d = 1, foes3d = [], score3d = 0, over3d = false;
+    function f13dMove(d) { lane3d = Math.max(0, Math.min(2, lane3d + d)); }
+    function startF13D() {
+      if (activeLoop) cancelAnimationFrame(activeLoop);
+      fitCanvas(c3d);
+      lane3d = 1; foes3d = []; score3d = 0; over3d = false;
+      let t = 0;
+      const loop = () => {
+        const w = c3d.width, h = c3d.height, horizon = h * 0.35;
+        x3d.fillStyle = '#1e293b'; x3d.fillRect(0, 0, w, horizon);
+        x3d.fillStyle = '#111827'; x3d.fillRect(0, horizon, w, h - horizon);
+        x3d.fillStyle = '#374151';
+        x3d.beginPath(); x3d.moveTo(w*0.42, horizon); x3d.lineTo(w*0.58, horizon); x3d.lineTo(w*0.95, h); x3d.lineTo(w*0.05, h); x3d.closePath(); x3d.fill();
+        if (!over3d) {
+          t++;
+          if (t % 50 === 0) foes3d.push({ lane: Math.floor(Math.random()*3), z: 0.05 });
+          for (let i = foes3d.length - 1; i >= 0; i--) {
+            const f = foes3d[i]; f.z += 0.015 + score3d * 0.0005;
+            const spread = (f.lane - 1) * (0.28 * f.z * w);
+            const fx = w/2 + spread, fy = horizon + f.z * (h - horizon), sz = 16 + f.z * 58;
+            x3d.fillStyle = '#3b82f6'; x3d.fillRect(fx - sz/2, fy - sz*0.7, sz, sz*0.7);
+            if (f.z > 0.88 && f.z < 1.05 && f.lane === lane3d) over3d = true;
+            if (f.z > 1.1) { foes3d.splice(i, 1); score3d++; document.getElementById('f13d-score').textContent = 'Score: ' + score3d; }
+          }
+          const px = w/2 + (lane3d - 1) * (0.26 * w);
+          x3d.fillStyle = '#ef4444'; x3d.fillRect(px - 30, h - 75, 60, 48);
+        } else {
+          x3d.fillStyle = '#fff'; x3d.font = 'bold 30px sans-serif'; x3d.textAlign = 'center';
+          x3d.fillText('CRASH! Score: ' + score3d, w/2, h/2);
+        }
+        activeLoop = requestAnimationFrame(loop);
+      };
+      activeLoop = requestAnimationFrame(loop);
     }
   </script>
 </body>
