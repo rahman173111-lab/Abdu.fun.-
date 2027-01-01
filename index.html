@@ -1,5 +1,4 @@
- 
-          <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -20,8 +19,8 @@
       align-items: center;
       padding: 40px 20px;
       overflow-x: hidden;
+      min-height: 100vh;
     }
-    /* Header & Red Button Area */
     header {
       text-align: center;
       margin-bottom: 40px;
@@ -69,7 +68,6 @@
       margin-top: 6px;
       text-transform: lowercase;
     }
-    /* Grid & 3D Cuboid Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -84,7 +82,7 @@
       padding: 24px;
       cursor: pointer;
       position: relative;
-      box-shadow: 
+      box-shadow:
         1px 1px 0 #111,
         2px 2px 0 #111,
         3px 3px 0 #111,
@@ -97,7 +95,7 @@
     }
     .cuboid-card:hover {
       transform: translate(-3px, -3px);
-      box-shadow: 
+      box-shadow:
         1px 1px 0 #111,
         2px 2px 0 #111,
         3px 3px 0 #111,
@@ -134,7 +132,6 @@
       color: #666;
       font-weight: 500;
     }
-    /* Explosion & Shake Animations */
     @keyframes shake {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
       20% { transform: translate(-15px, 10px) rotate(-3deg); }
@@ -149,7 +146,6 @@
       transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease !important;
       pointer-events: none;
     }
-    /* Stickman Disaster Overlay */
     #disaster-overlay {
       position: fixed;
       inset: 0;
@@ -190,8 +186,7 @@
       cursor: pointer;
       box-shadow: 4px 4px 0 #888;
     }
-    /* Universe Sandbox Screen */
-    #universe-screen {
+    #universe-screen, #mini-game-screen {
       position: fixed;
       inset: 0;
       background: #06060d;
@@ -199,6 +194,26 @@
       display: none;
       flex-direction: column;
       z-index: 5000;
+    }
+    #mini-game-screen {
+      background: #14141f;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .mini-box {
+      background: #1e1e2e;
+      border: 2px solid #444466;
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 440px;
+      width: 100%;
+    }
+    .mini-box p {
+      color: #ccc;
+      margin: 12px 0 22px;
+      line-height: 1.5;
     }
     .uni-topbar {
       display: flex;
@@ -300,7 +315,6 @@
     I add games, so stay tuned! 🚀
   </footer>
 
-  <!-- Explosion & Stickman Screen -->
   <div id="disaster-overlay">
     <div class="shout-bubble">NOOOOOOO!!</div>
     <svg width="180" height="220" viewBox="0 0 180 220" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round">
@@ -314,10 +328,9 @@
       <polyline points="90,140 65,195 50,195" />
       <polyline points="90,140 115,195 130,195" />
     </svg>
-    <button id="home-back-btn">← Back to abdu.fun</button>
+    <button id="home-back-btn" onclick="restorePage()">← Back to abdu.fun</button>
   </div>
 
-  <!-- Control the Universe Sandbox -->
   <div id="universe-screen">
     <div class="uni-topbar">
       <button class="uni-btn" onclick="closeUniverse()">← Back</button>
@@ -337,6 +350,242 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <div id="mini-game-screen">
+    <div class="mini-box">
+      <h2 id="mini-title">Game</h2>
+      <p id="mini-desc">Coming soon!</p>
+      <button class="uni-btn" onclick="closeMiniGame()">← Back to abdu.fun</button>
+    </div>
+  </div>
+
+  <script>
+    const dontPressBtn = document.getElementById('dont-press-btn');
+    const disasterOverlay = document.getElementById('disaster-overlay');
+    const universeScreen = document.getElementById('universe-screen');
+    const miniGameScreen = document.getElementById('mini-game-screen');
+    const canvas = document.getElementById('universe-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let planets = [];
+    let explosions = [];
+    let animId = null;
+
+    dontPressBtn.addEventListener('click', () => {
+      document.body.classList.add('shaking');
+      const pieces = document.querySelectorAll('header, .grid, footer');
+      pieces.forEach((el) => {
+        const dx = (Math.random() - 0.5) * 500;
+        const dy = (Math.random() - 0.5) * 400;
+        const rot = (Math.random() - 0.5) * 60;
+        el.classList.add('exploded-piece');
+        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+        el.style.opacity = '0';
+      });
+      setTimeout(() => {
+        document.body.classList.remove('shaking');
+        disasterOverlay.style.display = 'flex';
+      }, 650);
+    });
+
+    function restorePage() {
+      disasterOverlay.style.display = 'none';
+      const pieces = document.querySelectorAll('header, .grid, footer');
+      pieces.forEach((el) => {
+        el.style.transform = '';
+        el.style.opacity = '';
+        el.classList.remove('exploded-piece');
+      });
+    }
+
+    function openGame(name) {
+      if (name === 'Universe') {
+        universeScreen.style.display = 'flex';
+        resizeCanvas();
+        if (planets.length === 0) {
+          resetUniverse();
+        }
+        startUniverseLoop();
+        return;
+      }
+      document.getElementById('mini-title').textContent = name;
+      document.getElementById('mini-desc').textContent =
+        `${name} is queued for the next abdu.fun update! Check back soon.`;
+      miniGameScreen.style.display = 'flex';
+    }
+
+    function closeMiniGame() {
+      miniGameScreen.style.display = 'none';
+    }
+
+    function closeUniverse() {
+      universeScreen.style.display = 'none';
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    }
+
+    function resizeCanvas() {
+      canvas.width = canvas.clientWidth || window.innerWidth;
+      canvas.height = canvas.clientHeight || (window.innerHeight - 130);
+    }
+
+    window.addEventListener('resize', () => {
+      if (universeScreen.style.display === 'flex') {
+        resizeCanvas();
+      }
+    });
+
+    function resetUniverse() {
+      resizeCanvas();
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      planets = [
+        { name: 'Earth', x: cx, y: cy, r: 34, color: '#2b7de9', vx: 0, vy: 0, isEarth: true },
+        { name: 'Mars', x: cx + 130, y: cy - 50, r: 20, color: '#d9534f', vx: -0.6, vy: 0.7 },
+        { name: 'Neptune', x: cx - 150, y: cy + 60, r: 26, color: '#3b5bdb', vx: 0.5, vy: -0.5 },
+        { name: 'Saturn', x: cx + 170, y: cy + 90, r: 30, color: '#e6b85c', vx: -0.4, vy: -0.4 }
+      ];
+      explosions = [];
+    }
+
+    function earthAction(mode) {
+      let earth = planets.find((p) => p.isEarth);
+      if (!earth) {
+        earth = { name: 'Earth', x: canvas.width / 2, y: canvas.height / 2, r: 34, color: '#2b7de9', vx: 0, vy: 0, isEarth: true };
+        planets.push(earth);
+      }
+      if (mode === 'gold') {
+        earth.color = '#ffd43b';
+        earth.r = 34;
+      } else if (mode === 'ice') {
+        earth.color = '#74c0fc';
+        earth.r = 34;
+      } else if (mode === 'lava') {
+        earth.color = '#ff4d4d';
+        earth.r = 34;
+      } else if (mode === 'giant') {
+        earth.r = Math.min(earth.r + 18, 95);
+      }
+    }
+
+    function spawnRandomPlanet() {
+      const palette = ['#ff922b', '#51cf66', '#cc5de8', '#22b8cf', '#f06595'];
+      planets.push({
+        name: 'Planet',
+        x: 60 + Math.random() * Math.max(100, canvas.width - 120),
+        y: 60 + Math.random() * Math.max(100, canvas.height - 120),
+        r: 16 + Math.random() * 20,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: (Math.random() - 0.5) * 2.2
+      });
+    }
+
+    function spawnBlackHole() {
+      planets.push({
+        name: 'Black Hole',
+        x: 80 + Math.random() * Math.max(100, canvas.width - 160),
+        y: 80 + Math.random() * Math.max(100, canvas.height - 160),
+        r: 28,
+        color: '#000000',
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: (Math.random() - 0.5) * 1.2,
+        isBlackHole: true
+      });
+    }
+
+    function addExplosion(x, y, color) {
+      for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24 + Math.random() * 0.2;
+        const speed = 1.5 + Math.random() * 4.5;
+        explosions.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: i % 2 === 0 ? color : '#ffd43b'
+        });
+      }
+    }
+
+    function bigBang() {
+      planets.forEach((p) => addExplosion(p.x, p.y, p.color));
+      planets = [];
+    }
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      for (let i = planets.length - 1; i >= 0; i--) {
+        const p = planets[i];
+        const dist = Math.hypot(clickX - p.x, clickY - p.y);
+        if (dist <= p.r + 6) {
+          addExplosion(p.x, p.y, p.color);
+          planets.splice(i, 1);
+          return;
+        }
+      }
+    });
+
+    function startUniverseLoop() {
+      if (animId) cancelAnimationFrame(animId);
+
+      function step() {
+        ctx.fillStyle = '#06060d';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (const p of planets) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x - p.r < 0 || p.x + p.r > canvas.width) p.vx *= -1;
+          if (p.y - p.r < 0 || p.y + p.r > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          if (p.isBlackHole) {
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#a855f7';
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.name, p.x, p.y - p.r - 8);
+        }
+
+        for (let i = explosions.length - 1; i >= 0; i--) {
+          const ex = explosions[i];
+          ex.x += ex.vx;
+          ex.y += ex.vy;
+          ex.life -= 0.025;
+
+          if (ex.life <= 0) {
+            explosions.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, ex.life);
+          ctx.beginPath();
+          ctx.arc(ex.x, ex.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = ex.color;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        animId = requestAnimationFrame(step);
+      }
+
+      animId = requestAnimationFrame(step);
+    }
+  </script>
 </body>
 </html>
