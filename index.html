@@ -1,5 +1,5 @@
  
-<!DOCTYPE html>
+          <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -12,7 +12,6 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
     body {
       background-color: #f4f4f6;
       color: #111;
@@ -22,39 +21,33 @@
       padding: 40px 20px;
       overflow-x: hidden;
     }
-
     /* Header & Red Button Area */
     header {
       text-align: center;
       margin-bottom: 40px;
       position: relative;
     }
-
     .title-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 20px;
     }
-
     h1 {
       font-size: 2.8rem;
       font-weight: 800;
       letter-spacing: -1px;
     }
-
     .subtitle {
       margin-top: 8px;
       color: #555;
       font-size: 1.1rem;
     }
-
     .red-btn-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-
     #dont-press-btn {
       width: 38px;
       height: 38px;
@@ -65,12 +58,10 @@
       cursor: pointer;
       transition: transform 0.1s, box-shadow 0.1s;
     }
-
     #dont-press-btn:active {
       transform: translateY(4px);
       box-shadow: 0 0 0 #660000;
     }
-
     .dont-press-text {
       font-size: 0.7rem;
       color: #d90000;
@@ -78,7 +69,6 @@
       margin-top: 6px;
       text-transform: lowercase;
     }
-
     /* Grid & 3D Cuboid Cards */
     .grid {
       display: grid;
@@ -87,7 +77,6 @@
       max-width: 900px;
       width: 100%;
     }
-
     .cuboid-card {
       background: #ffffff;
       border: 2px solid #111;
@@ -106,7 +95,6 @@
         8px 8px 0 #111;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-
     .cuboid-card:hover {
       transform: translate(-3px, -3px);
       box-shadow: 
@@ -122,37 +110,30 @@
         10px 10px 0 #111,
         11px 11px 0 #111;
     }
-
     .cuboid-card:active {
       transform: translate(6px, 6px);
       box-shadow: 2px 2px 0 #111;
     }
-
     .cuboid-card.universe-card {
       background: #101018;
       color: #fff;
     }
-
     .cuboid-card.universe-card p {
       color: #bbb;
     }
-
     .cuboid-card h2 {
       font-size: 1.35rem;
       margin-bottom: 8px;
     }
-
     .cuboid-card p {
       color: #555;
       font-size: 0.95rem;
     }
-
     footer {
       margin-top: 50px;
       color: #666;
       font-weight: 500;
     }
-
     /* Explosion & Shake Animations */
     @keyframes shake {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
@@ -161,16 +142,13 @@
       60% { transform: translate(-15px, -10px) rotate(-2deg); }
       80% { transform: translate(15px, 10px) rotate(2deg); }
     }
-
     .shaking {
       animation: shake 0.4s infinite;
     }
-
     .exploded-piece {
       transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease !important;
       pointer-events: none;
     }
-
     /* Stickman Disaster Overlay */
     #disaster-overlay {
       position: fixed;
@@ -184,7 +162,6 @@
       text-align: center;
       padding: 20px;
     }
-
     .shout-bubble {
       background: #fff;
       border: 3px solid #111;
@@ -197,12 +174,10 @@
       box-shadow: 4px 4px 0 #111;
       animation: bounce 0.3s infinite alternate;
     }
-
     @keyframes bounce {
       from { transform: scale(1); }
       to { transform: scale(1.1); }
     }
-
     #home-back-btn {
       margin-top: 30px;
       padding: 14px 28px;
@@ -215,7 +190,6 @@
       cursor: pointer;
       box-shadow: 4px 4px 0 #888;
     }
-
     /* Universe Sandbox Screen */
     #universe-screen {
       position: fixed;
@@ -226,7 +200,6 @@
       flex-direction: column;
       z-index: 5000;
     }
-
     .uni-topbar {
       display: flex;
       justify-content: space-between;
@@ -237,7 +210,6 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     .uni-btn {
       background: #222238;
       color: #fff;
@@ -247,16 +219,13 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     .uni-btn:hover {
       background: #333355;
     }
-
     .uni-btn.danger {
       background: #8a0000;
       border-color: #ff4d4d;
     }
-
     .money-badge {
       background: #143d1f;
       border: 2px solid #2ecc71;
@@ -266,14 +235,12 @@
       font-weight: 800;
       font-size: 1rem;
     }
-
     #universe-canvas {
       flex: 1;
       width: 100%;
       cursor: crosshair;
       display: block;
     }
-
     .uni-controls {
       display: flex;
       gap: 8px;
@@ -287,13 +254,12 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="title-row">
       <h1>abdu.fun</h1>
       <div class="red-btn-wrapper">
         <button id="dont-press-btn" aria-label="Do not press"></button>
-        <span class="dont-press-text">dont preess</span>
+        <span class="dont-press-text">don't press</span>
       </div>
     </div>
     <p class="subtitle">Games &amp; experiments made by Abdu 🏁</p>
@@ -304,32 +270,26 @@
       <h2>🌌 Control the Universe</h2>
       <p>Infinite money! Blow up planets &amp; rule Earth!</p>
     </div>
-
     <div class="cuboid-card" onclick="openGame('F1 Racer')">
       <h2>🏎 F1 Racer</h2>
       <p>Dodge rival cars &amp; crash!</p>
     </div>
-
     <div class="cuboid-card" onclick="openGame('Money Grinder')">
       <h2>💵 Money Grinder</h2>
       <p>Tap for $1 &amp; buy upgrades!</p>
     </div>
-
     <div class="cuboid-card" onclick="openGame('F1 Reaction')">
       <h2>🚦 F1 Reaction</h2>
       <p>Lights out start test!</p>
     </div>
-
     <div class="cuboid-card" onclick="openGame('Meow')">
       <h2>🐈 Meow</h2>
       <p>Keep the laser away from the cat!</p>
     </div>
-
     <div class="cuboid-card" onclick="openGame('Draw Me')">
       <h2>🎨 Draw Me</h2>
       <p>Draw what I look like!</p>
     </div>
-
     <div class="cuboid-card" onclick="openGame('3D F1 Racer')">
       <h2>🎮 3D F1 Racer</h2>
       <p>My 3D Nimble Fox game!</p>
@@ -364,9 +324,7 @@
       <strong>🌌 Control the Universe (Click any planet to blow it up!)</strong>
       <div class="money-badge">Balance: $∞ (Infinite)</div>
     </div>
-
     <canvas id="universe-canvas"></canvas>
-
     <div class="uni-controls">
       <button class="uni-btn" onclick="earthAction('gold')">👑 Turn Earth Gold ($0)</button>
       <button class="uni-btn" onclick="earthAction('ice')">❄️ Freeze Earth ($0)</button>
