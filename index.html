@@ -52,7 +52,7 @@
       overflow: hidden;
       height: 1em;
       min-width: 0.58em;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       vertical-align: middle;
     }
     .logo-a-text {
@@ -417,7 +417,12 @@
       <h1 id="abdu-heading" onclick="toggleLogoA()" title="Tap to reveal the logo!">
         <span class="logo-a-wrap">
           <span class="logo-a-text">a</span>
-          <img class="logo-a-img" src="logo-a.png" alt="abdu.fun robot logo" />
+          <img
+            class="logo-a-img"
+            src="logo-a.png"
+            alt="abdu.fun robot logo"
+            onerror="useRobotFallback(this)"
+          />
         </span><span>bdu.fun</span>
       </h1>
       <div class="red-btn-wrapper">
@@ -590,7 +595,12 @@
     </div>
     <div class="draw-layout">
       <aside class="draw-sidebar">
-        <img src="logo-a.png" alt="Reference robot logo in letter a" id="draw-ref-img" />
+        <img
+          src="logo-a.png"
+          alt="Reference robot logo in letter a"
+          id="draw-ref-img"
+          onerror="useRobotFallback(this)"
+        />
         <div class="draw-sidebar-info">
           <div style="font-weight:800; font-size:0.95rem;">Try drawing this!</div>
           <div style="font-size:0.8rem; color:#94a3b8; margin-top:4px;">Draw it on the white pad, then tap Submit &amp; Rate.</div>
@@ -642,6 +652,30 @@
   </div>
 
   <script>
+    // --- Robot-"a" SVG fallback if logo-a.png isn't found ---
+    const ROBOT_A_SVG =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+          <rect width="200" height="200" rx="28" fill="#0d0d16"/>
+          <path d="M126 36 C82 36 48 64 48 102 C48 140 82 164 124 164 C136 164 146 161 154 156" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+          <line x1="152" y1="36" x2="152" y2="164" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="102" cy="102" r="34" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+          <line x1="102" y1="68" x2="102" y2="54" stroke="#38bdf8" stroke-width="4"/>
+          <circle cx="102" cy="50" r="5" fill="#ef4444"/>
+          <circle cx="90" cy="98" r="7" fill="#38bdf8"/>
+          <circle cx="114" cy="98" r="7" fill="#38bdf8"/>
+          <rect x="88" y="112" width="28" height="8" rx="4" fill="#94a3b8"/>
+        </svg>`
+      );
+
+    function useRobotFallback(imgEl) {
+      if (imgEl && !imgEl.dataset.fallbackApplied) {
+        imgEl.dataset.fallbackApplied = '1';
+        imgEl.src = ROBOT_A_SVG;
+      }
+    }
+
     // --- Clickable abdu.fun heading (scrolls only the 'a' to show logo-a.png) ---
     function toggleLogoA() {
       document.getElementById('abdu-heading').classList.toggle('show-logo');
@@ -1076,7 +1110,6 @@
         score = 0;
         msg = 'Hey, the canvas is empty! Draw the robot first.';
       } else {
-        // Score based on detail coverage + color variety
         const detailPts = Math.min(7, ratio * 120);
         const colorPts = Math.min(3, colorBuckets.size * 0.65);
         score = Math.max(1, Math.min(10, Math.round(detailPts + colorPts)));
