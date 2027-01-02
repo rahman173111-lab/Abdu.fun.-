@@ -198,6 +198,8 @@
       font-weight: 700;
       cursor: pointer;
       font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn:active { transform: scale(0.96); }
     .btn.danger { background: #8a0000; border-color: #ff4d4d; }
@@ -314,7 +316,7 @@
     </div>
     <div class="cuboid-card" onclick="openGame('f1')">
       <h2>🏎 F1 Racer</h2>
-      <p>Dodge rival cars &amp; survive!</p>
+      <p>Smooth steering &amp; traffic dodging!</p>
     </div>
     <div class="cuboid-card" onclick="openGame('money')">
       <h2>💵 Money Grinder</h2>
@@ -334,7 +336,7 @@
     </div>
     <div class="cuboid-card" onclick="openGame('f13d')">
       <h2>🎮 3D F1 Racer</h2>
-      <p>3D road dodging racer!</p>
+      <p>Launch Nimble Fox 3D F1 Racer!</p>
     </div>
   </main>
 
@@ -378,194 +380,33 @@
   </div>
 
   <!-- 2. F1 Racer (Smooth Mr. Racer Style) -->
-<div id="screen-f1" class="game-screen">
-  <div class="topbar">
-    <button class="btn" onclick="closeAll()">← Back</button>
-    <strong>🏎 F1 Racer</strong>
-    <div class="badge" id="f1-score">Score: 0</div>
+  <div id="screen-f1" class="game-screen">
+    <div class="topbar">
+      <button class="btn" onclick="closeAll()">← Back</button>
+      <strong>🏎 F1 Racer</strong>
+      <div class="badge" id="f1-score">Score: 0</div>
+    </div>
+    <canvas id="f1-canvas" class="full-canvas"></canvas>
+    <div class="controls-bar">
+      <button
+        class="btn"
+        style="flex:1; max-width:160px; padding:14px;"
+        onpointerdown="f1Steer(-1)"
+        onpointerup="f1Steer(0)"
+        onpointerleave="f1Steer(0)"
+        onpointercancel="f1Steer(0)"
+      >⬅ Hold Left</button>
+      <button class="btn green" onclick="startF1()">🔄 Restart</button>
+      <button
+        class="btn"
+        style="flex:1; max-width:160px; padding:14px;"
+        onpointerdown="f1Steer(1)"
+        onpointerup="f1Steer(0)"
+        onpointerleave="f1Steer(0)"
+        onpointercancel="f1Steer(0)"
+      >Hold Right ➡</button>
+    </div>
   </div>
-  <canvas id="f1-canvas" class="full-canvas"></canvas>
-  <div class="controls-bar">
-    <button
-      class="btn"
-      style="flex:1; max-width:160px; padding:14px;"
-      onpointerdown="f1Steer(-1)"
-      onpointerup="f1Steer(0)"
-      onpointerleave="f1Steer(0)"
-      onpointercancel="f1Steer(0)"
-    >⬅ Hold Left</button>
-    <button class="btn green" onclick="startF1()">🔄 Restart</button>
-    <button
-      class="btn"
-      style="flex:1; max-width:160px; padding:14px;"
-      onpointerdown="f1Steer(1)"
-      onpointerup="f1Steer(0)"
-      onpointerleave="f1Steer(0)"
-      onpointercancel="f1Steer(0)"
-    >Hold Right ➡</button>
-  </div>
-</div>
-
-<script>
-  // --- 2. F1 Racer (Smooth Mr. Racer Style) ---
-  const f1Canvas = document.getElementById('f1-canvas');
-  const f1Ctx = f1Canvas.getContext('2d');
-  let f1X = 0, f1SteerDir = 0, f1Vx = 0, f1RoadOffset = 0;
-  let f1Cars = [], f1Score = 0, f1Over = false;
-  const f1CarW = 42, f1CarH = 74;
-
-  function f1Steer(dir) {
-    f1SteerDir = dir;
-  }
-
-  window.addEventListener('keydown', (e) => {
-    if (document.getElementById('screen-f1').style.display === 'flex') {
-      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') f1Steer(-1);
-      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') f1Steer(1);
-    }
-  });
-
-  window.addEventListener('keyup', (e) => {
-    if (
-      e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
-      e.key === 'a' || e.key === 'A' || e.key === 'd' || e.key === 'D'
-    ) {
-      f1Steer(0);
-    }
-  });
-
-  function drawF1Car(ctx, x, y, w, h, bodyColor, tiltRad) {
-    ctx.save();
-    ctx.translate(x + w / 2, y + h / 2);
-    ctx.rotate(tiltRad);
-
-    ctx.fillStyle = '#111';
-    ctx.fillRect(-w / 2 - 4, -h / 2 + 8, 6, 16);
-    ctx.fillRect(w / 2 - 2, -h / 2 + 8, 6, 16);
-    ctx.fillRect(-w / 2 - 4, h / 2 - 22, 6, 18);
-    ctx.fillRect(w / 2 - 2, h / 2 - 22, 6, 18);
-
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(-w / 2 - 2, -h / 2, w + 4, 8);
-    ctx.fillRect(-w / 2 - 2, h / 2 - 8, w + 4, 8);
-
-    ctx.fillStyle = bodyColor;
-    ctx.beginPath();
-    ctx.roundRect(-w / 2 + 4, -h / 2 + 6, w - 8, h - 12, 8);
-    ctx.fill();
-
-    ctx.fillStyle = '#0f172a';
-    ctx.beginPath();
-    ctx.ellipse(0, -4, 7, 13, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  function startF1() {
-    if (activeLoop) cancelAnimationFrame(activeLoop);
-    fitCanvas(f1Canvas);
-    f1X = f1Canvas.width / 2 - f1CarW / 2;
-    f1Vx = 0;
-    f1SteerDir = 0;
-    f1Cars = [];
-    f1Score = 0;
-    f1Over = false;
-    f1RoadOffset = 0;
-    document.getElementById('f1-score').textContent = 'Score: 0';
-    let tick = 0;
-
-    const loop = () => {
-      const w = f1Canvas.width, h = f1Canvas.height;
-      const speed = 6 + Math.min(f1Score * 0.12, 10);
-
-      f1Ctx.fillStyle = '#1f2937';
-      f1Ctx.fillRect(0, 0, w, h);
-
-      const curbW = 14;
-      const stripeH = 36;
-      f1RoadOffset = (f1RoadOffset + speed) % (stripeH * 2);
-      for (let y = -stripeH * 2; y < h + stripeH; y += stripeH) {
-        const isRed = Math.floor((y + f1RoadOffset) / stripeH) % 2 === 0;
-        f1Ctx.fillStyle = isRed ? '#dc2626' : '#f8fafc';
-        f1Ctx.fillRect(0, y + f1RoadOffset - stripeH, curbW, stripeH);
-        f1Ctx.fillRect(w - curbW, y + f1RoadOffset - stripeH, curbW, stripeH);
-      }
-
-      f1Ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-      f1Ctx.lineWidth = 4;
-      f1Ctx.setLineDash([28, 32]);
-      f1Ctx.lineDashOffset = -f1RoadOffset * 1.2;
-      for (let i = 1; i <= 2; i++) {
-        const lx = curbW + ((w - curbW * 2) / 3) * i;
-        f1Ctx.beginPath();
-        f1Ctx.moveTo(lx, 0);
-        f1Ctx.lineTo(lx, h);
-        f1Ctx.stroke();
-      }
-      f1Ctx.setLineDash([]);
-
-      if (!f1Over) {
-        tick++;
-        const maxSpeedX = 7.5;
-        if (f1SteerDir !== 0) {
-          f1Vx += f1SteerDir * 1.1;
-          f1Vx = Math.max(-maxSpeedX, Math.min(maxSpeedX, f1Vx));
-        } else {
-          f1Vx *= 0.82;
-        }
-        f1X += f1Vx;
-        f1X = Math.max(curbW + 4, Math.min(w - curbW - f1CarW - 4, f1X));
-
-        const py = h - 105;
-        const tilt = (f1Vx / maxSpeedX) * 0.14;
-        drawF1Car(f1Ctx, f1X, py, f1CarW, f1CarH, '#ef4444', tilt);
-
-        const spawnRate = Math.max(26, 46 - Math.floor(f1Score / 5));
-        if (tick % spawnRate === 0) {
-          const colors = ['#3b82f6', '#f59e0b', '#10b981', '#a855f7'];
-          const rx = curbW + 10 + Math.random() * Math.max(20, w - curbW * 2 - f1CarW - 20);
-          f1Cars.push({
-            x: rx,
-            y: -f1CarH - 10,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            speed: speed * (0.68 + Math.random() * 0.25)
-          });
-        }
-
-        for (let i = f1Cars.length - 1; i >= 0; i--) {
-          const c = f1Cars[i];
-          c.y += c.speed;
-          drawF1Car(f1Ctx, c.x, c.y, f1CarW, f1CarH, c.color, 0);
-
-          const hit =
-            f1X + 6 < c.x + f1CarW - 6 &&
-            f1X + f1CarW - 6 > c.x + 6 &&
-            py + 8 < c.y + f1CarH - 8 &&
-            py + f1CarH - 8 > c.y + 8;
-
-          if (hit) f1Over = true;
-          if (c.y > h + 20) {
-            f1Cars.splice(i, 1);
-            f1Score++;
-            document.getElementById('f1-score').textContent = 'Score: ' + f1Score;
-          }
-        }
-      } else {
-        drawF1Car(f1Ctx, f1X, h - 105, f1CarW, f1CarH, '#ef4444', 0);
-        f1Ctx.fillStyle = 'rgba(0,0,0,0.6)';
-        f1Ctx.fillRect(0, 0, w, h);
-        f1Ctx.fillStyle = '#fff';
-        f1Ctx.font = 'bold 30px sans-serif';
-        f1Ctx.textAlign = 'center';
-        f1Ctx.fillText('CRASH! Score: ' + f1Score, w / 2, h / 2);
-      }
-
-      activeLoop = requestAnimationFrame(loop);
-    };
-    activeLoop = requestAnimationFrame(loop);
-  }
-</script>
 
   <!-- 3. Money Grinder -->
   <div id="screen-money" class="game-screen">
@@ -707,7 +548,6 @@
       if (id === 'reaction') resetReactionUI();
       if (id === 'meow') startMeow();
       if (id === 'draw') initDraw();
-      if (id === 'f13d') startF13D();
     }
     function fitCanvas(c) {
       c.width = c.clientWidth || window.innerWidth;
@@ -789,51 +629,160 @@
       activeLoop = requestAnimationFrame(loop);
     }
 
-    // --- 2. F1 Racer ---
+    // --- 2. F1 Racer (Smooth Mr. Racer Style) ---
     const f1Canvas = document.getElementById('f1-canvas');
     const f1Ctx = f1Canvas.getContext('2d');
-    let f1Lane = 1, f1Cars = [], f1Score = 0, f1Over = false;
-    function f1Move(d) { f1Lane = Math.max(0, Math.min(2, f1Lane + d)); }
+    let f1X = 0, f1SteerDir = 0, f1Vx = 0, f1RoadOffset = 0;
+    let f1Cars = [], f1Score = 0, f1Over = false;
+    const f1CarW = 42, f1CarH = 74;
+
+    function f1Steer(dir) {
+      f1SteerDir = dir;
+    }
+
     window.addEventListener('keydown', (e) => {
       if (document.getElementById('screen-f1').style.display === 'flex') {
-        if (e.key === 'ArrowLeft') f1Move(-1);
-        if (e.key === 'ArrowRight') f1Move(1);
-      }
-      if (document.getElementById('screen-f13d').style.display === 'flex') {
-        if (e.key === 'ArrowLeft') f13dMove(-1);
-        if (e.key === 'ArrowRight') f13dMove(1);
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') f1Steer(-1);
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') f1Steer(1);
       }
     });
+
+    window.addEventListener('keyup', (e) => {
+      if (
+        e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
+        e.key === 'a' || e.key === 'A' || e.key === 'd' || e.key === 'D'
+      ) {
+        f1Steer(0);
+      }
+    });
+
+    function drawF1Car(ctx, x, y, w, h, bodyColor, tiltRad) {
+      ctx.save();
+      ctx.translate(x + w / 2, y + h / 2);
+      ctx.rotate(tiltRad);
+
+      ctx.fillStyle = '#111';
+      ctx.fillRect(-w / 2 - 4, -h / 2 + 8, 6, 16);
+      ctx.fillRect(w / 2 - 2, -h / 2 + 8, 6, 16);
+      ctx.fillRect(-w / 2 - 4, h / 2 - 22, 6, 18);
+      ctx.fillRect(w / 2 - 2, h / 2 - 22, 6, 18);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-w / 2 - 2, -h / 2, w + 4, 8);
+      ctx.fillRect(-w / 2 - 2, h / 2 - 8, w + 4, 8);
+
+      ctx.fillStyle = bodyColor;
+      ctx.beginPath();
+      ctx.roundRect(-w / 2 + 4, -h / 2 + 6, w - 8, h - 12, 8);
+      ctx.fill();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.ellipse(0, -4, 7, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
     function startF1() {
       if (activeLoop) cancelAnimationFrame(activeLoop);
       fitCanvas(f1Canvas);
-      f1Lane = 1; f1Cars = []; f1Score = 0; f1Over = false;
+      f1X = f1Canvas.width / 2 - f1CarW / 2;
+      f1Vx = 0;
+      f1SteerDir = 0;
+      f1Cars = [];
+      f1Score = 0;
+      f1Over = false;
+      f1RoadOffset = 0;
+      document.getElementById('f1-score').textContent = 'Score: 0';
       let tick = 0;
+
       const loop = () => {
-        const w = f1Canvas.width, h = f1Canvas.height, laneW = w / 3;
-        f1Ctx.fillStyle = '#222'; f1Ctx.fillRect(0, 0, w, h);
-        f1Ctx.strokeStyle = '#666'; f1Ctx.setLineDash([20, 20]); f1Ctx.lineWidth = 4;
-        for (let i = 1; i < 3; i++) {
-          f1Ctx.beginPath(); f1Ctx.moveTo(i*laneW, 0); f1Ctx.lineTo(i*laneW, h); f1Ctx.stroke();
+        const w = f1Canvas.width, h = f1Canvas.height;
+        const speed = 6 + Math.min(f1Score * 0.12, 10);
+
+        f1Ctx.fillStyle = '#1f2937';
+        f1Ctx.fillRect(0, 0, w, h);
+
+        const curbW = 14;
+        const stripeH = 36;
+        f1RoadOffset = (f1RoadOffset + speed) % (stripeH * 2);
+        for (let y = -stripeH * 2; y < h + stripeH; y += stripeH) {
+          const isRed = Math.floor((y + f1RoadOffset) / stripeH) % 2 === 0;
+          f1Ctx.fillStyle = isRed ? '#dc2626' : '#f8fafc';
+          f1Ctx.fillRect(0, y + f1RoadOffset - stripeH, curbW, stripeH);
+          f1Ctx.fillRect(w - curbW, y + f1RoadOffset - stripeH, curbW, stripeH);
+        }
+
+        f1Ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        f1Ctx.lineWidth = 4;
+        f1Ctx.setLineDash([28, 32]);
+        f1Ctx.lineDashOffset = -f1RoadOffset * 1.2;
+        for (let i = 1; i <= 2; i++) {
+          const lx = curbW + ((w - curbW * 2) / 3) * i;
+          f1Ctx.beginPath();
+          f1Ctx.moveTo(lx, 0);
+          f1Ctx.lineTo(lx, h);
+          f1Ctx.stroke();
         }
         f1Ctx.setLineDash([]);
+
         if (!f1Over) {
           tick++;
-          if (tick % 48 === 0) f1Cars.push({ lane: Math.floor(Math.random()*3), y: -60, speed: 5 + f1Score * 0.08 });
-          const px = f1Lane * laneW + laneW / 2 - 22, py = h - 95;
-          f1Ctx.fillStyle = '#ef4444'; f1Ctx.fillRect(px, py, 44, 70);
-          f1Ctx.fillStyle = '#111'; f1Ctx.fillRect(px + 8, py + 18, 28, 20);
+          const maxSpeedX = 7.5;
+          if (f1SteerDir !== 0) {
+            f1Vx += f1SteerDir * 1.1;
+            f1Vx = Math.max(-maxSpeedX, Math.min(maxSpeedX, f1Vx));
+          } else {
+            f1Vx *= 0.82;
+          }
+          f1X += f1Vx;
+          f1X = Math.max(curbW + 4, Math.min(w - curbW - f1CarW - 4, f1X));
+
+          const py = h - 105;
+          const tilt = (f1Vx / maxSpeedX) * 0.14;
+          drawF1Car(f1Ctx, f1X, py, f1CarW, f1CarH, '#ef4444', tilt);
+
+          const spawnRate = Math.max(26, 46 - Math.floor(f1Score / 5));
+          if (tick % spawnRate === 0) {
+            const colors = ['#3b82f6', '#f59e0b', '#10b981', '#a855f7'];
+            const rx = curbW + 10 + Math.random() * Math.max(20, w - curbW * 2 - f1CarW - 20);
+            f1Cars.push({
+              x: rx,
+              y: -f1CarH - 10,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              speed: speed * (0.68 + Math.random() * 0.25)
+            });
+          }
+
           for (let i = f1Cars.length - 1; i >= 0; i--) {
-            const c = f1Cars[i]; c.y += c.speed;
-            const cx = c.lane * laneW + laneW / 2 - 22;
-            f1Ctx.fillStyle = '#3b82f6'; f1Ctx.fillRect(cx, c.y, 44, 70);
-            if (c.lane === f1Lane && c.y + 70 > py && c.y < py + 70) f1Over = true;
-            if (c.y > h) { f1Cars.splice(i, 1); f1Score++; document.getElementById('f1-score').textContent = 'Score: ' + f1Score; }
+            const c = f1Cars[i];
+            c.y += c.speed;
+            drawF1Car(f1Ctx, c.x, c.y, f1CarW, f1CarH, c.color, 0);
+
+            const hit =
+              f1X + 6 < c.x + f1CarW - 6 &&
+              f1X + f1CarW - 6 > c.x + 6 &&
+              py + 8 < c.y + f1CarH - 8 &&
+              py + f1CarH - 8 > c.y + 8;
+
+            if (hit) f1Over = true;
+            if (c.y > h + 20) {
+              f1Cars.splice(i, 1);
+              f1Score++;
+              document.getElementById('f1-score').textContent = 'Score: ' + f1Score;
+            }
           }
         } else {
-          f1Ctx.fillStyle = '#fff'; f1Ctx.font = 'bold 30px sans-serif'; f1Ctx.textAlign = 'center';
-          f1Ctx.fillText('CRASH! Score: ' + f1Score, w/2, h/2);
+          drawF1Car(f1Ctx, f1X, h - 105, f1CarW, f1CarH, '#ef4444', 0);
+          f1Ctx.fillStyle = 'rgba(0,0,0,0.6)';
+          f1Ctx.fillRect(0, 0, w, h);
+          f1Ctx.fillStyle = '#fff';
+          f1Ctx.font = 'bold 30px sans-serif';
+          f1Ctx.textAlign = 'center';
+          f1Ctx.fillText('CRASH! Score: ' + f1Score, w / 2, h / 2);
         }
+
         activeLoop = requestAnimationFrame(loop);
       };
       activeLoop = requestAnimationFrame(loop);
@@ -951,44 +900,6 @@
       dCtx.lineTo(e.clientX - r.left, e.clientY - r.top); dCtx.stroke();
     });
     dCanvas.addEventListener('pointerup', () => (drawing = false));
-
-    // --- 7. 3D F1 Racer ---
-    const c3d = document.getElementById('f13d-canvas');
-    const x3d = c3d.getContext('2d');
-    let lane3d = 1, foes3d = [], score3d = 0, over3d = false;
-    function f13dMove(d) { lane3d = Math.max(0, Math.min(2, lane3d + d)); }
-    function startF13D() {
-      if (activeLoop) cancelAnimationFrame(activeLoop);
-      fitCanvas(c3d);
-      lane3d = 1; foes3d = []; score3d = 0; over3d = false;
-      let t = 0;
-      const loop = () => {
-        const w = c3d.width, h = c3d.height, horizon = h * 0.35;
-        x3d.fillStyle = '#1e293b'; x3d.fillRect(0, 0, w, horizon);
-        x3d.fillStyle = '#111827'; x3d.fillRect(0, horizon, w, h - horizon);
-        x3d.fillStyle = '#374151';
-        x3d.beginPath(); x3d.moveTo(w*0.42, horizon); x3d.lineTo(w*0.58, horizon); x3d.lineTo(w*0.95, h); x3d.lineTo(w*0.05, h); x3d.closePath(); x3d.fill();
-        if (!over3d) {
-          t++;
-          if (t % 50 === 0) foes3d.push({ lane: Math.floor(Math.random()*3), z: 0.05 });
-          for (let i = foes3d.length - 1; i >= 0; i--) {
-            const f = foes3d[i]; f.z += 0.015 + score3d * 0.0005;
-            const spread = (f.lane - 1) * (0.28 * f.z * w);
-            const fx = w/2 + spread, fy = horizon + f.z * (h - horizon), sz = 16 + f.z * 58;
-            x3d.fillStyle = '#3b82f6'; x3d.fillRect(fx - sz/2, fy - sz*0.7, sz, sz*0.7);
-            if (f.z > 0.88 && f.z < 1.05 && f.lane === lane3d) over3d = true;
-            if (f.z > 1.1) { foes3d.splice(i, 1); score3d++; document.getElementById('f13d-score').textContent = 'Score: ' + score3d; }
-          }
-          const px = w/2 + (lane3d - 1) * (0.26 * w);
-          x3d.fillStyle = '#ef4444'; x3d.fillRect(px - 30, h - 75, 60, 48);
-        } else {
-          x3d.fillStyle = '#fff'; x3d.font = 'bold 30px sans-serif'; x3d.textAlign = 'center';
-          x3d.fillText('CRASH! Score: ' + score3d, w/2, h/2);
-        }
-        activeLoop = requestAnimationFrame(loop);
-      };
-      activeLoop = requestAnimationFrame(loop);
-    }
   </script>
 </body>
 </html>
